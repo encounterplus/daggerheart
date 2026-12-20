@@ -88,3 +88,21 @@ jobs:
           files: |
             ${{ env.SYSTEM_ID }}.system
             manifest.json
+
+      - name: Announce on Discord
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_THREAD_ID: ${{ vars.DISCORD_THREAD_ID }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DISCORD_WEBHOOK_URL" ] || [ -z "$DISCORD_THREAD_ID" ]; then
+            echo "DISCORD_WEBHOOK_URL or DISCORD_THREAD_ID not set, skipping"
+            exit 0
+          fi
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
+          jq -n --arg c "Version **${TAG}** of the Daggerheart system is available: ${url}" \
+            '{content: $c, allowed_mentions: {parse: []}}' \
+            | curl -fsS -H 'Content-Type: application/json' -d @- \
+                "${DISCORD_WEBHOOK_URL}?thread_id=${DISCORD_THREAD_ID}"
