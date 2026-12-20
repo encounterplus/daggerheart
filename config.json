@@ -84,6 +84,9 @@
   ],
   // the duality dice: a sheet rolls 1d12[Hope] + 1d12[Fear] + modifier; the roller colours the two
   // dice, and the log marks the roll with the outcome. Gaining Hope or Fear is the sheet's to apply.
+  // Against a Difficulty, `1d12[Hope] + 1d12[Fear] + 2 >= 15`, the outcome also says success or
+  // failure; the ids stay critical/hope/fear either way, so sheets branch on them alone. An
+  // adversary's attack, `1d20 + 3`, is a critical on a natural 20.
   "dice": {
     "labels": {
       "Hope": { "color": "#D2B25F", "textColor": "#231F20" },
@@ -93,6 +96,11 @@
     },
     "outcomes": [
       { "id": "critical", "label": "Roll.Critical", "color": "#D2B25F", "when": { "equal": ["Hope", "Fear"] } },
+      { "id": "critical", "label": "Roll.Critical", "color": "#D2B25F", "when": { "natural": { "d20": 20 } } },
+      { "id": "hope", "label": "Roll.SuccessWithHope", "color": "#D2B25F", "when": { "greater": ["Hope", "Fear"], "result": { "gte": "target" } } },
+      { "id": "fear", "label": "Roll.SuccessWithFear", "color": "#8A5CC2", "when": { "greater": ["Fear", "Hope"], "result": { "gte": "target" } } },
+      { "id": "hope", "label": "Roll.FailureWithHope", "color": "#D2B25F", "when": { "greater": ["Hope", "Fear"], "target": { "exists": true } } },
+      { "id": "fear", "label": "Roll.FailureWithFear", "color": "#8A5CC2", "when": { "greater": ["Fear", "Hope"], "target": { "exists": true } } },
       { "id": "hope", "label": "Roll.WithHope", "color": "#D2B25F", "when": { "greater": ["Hope", "Fear"] } },
       { "id": "fear", "label": "Roll.WithFear", "color": "#8A5CC2", "when": { "greater": ["Fear", "Hope"] } }
     ],

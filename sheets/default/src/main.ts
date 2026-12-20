@@ -5,7 +5,7 @@ import { linkTheme } from './lib/environment'
 
 // `npm run dev` serves the sheet from Vite: the SDK's web socket goes to the app's server
 if (import.meta.env.DEV) {
-  EP.configure({ server: __EP_SERVER__ })
+  EP.configure({ server: __EP_SERVER__, accessToken: __EP_ACCESS_TOKEN__ })
 }
 
 const target = document.getElementById('app')!

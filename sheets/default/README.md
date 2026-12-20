@@ -18,7 +18,9 @@ npm run check      # svelte-check: types, including the model's from cache/schem
 
 `npm run dev` serves the sheet at `http://localhost:5173/?id=<character-id>` and forwards the SDK,
 system files, content and the API to the app's web server, `EP_SERVER` (default
-`http://localhost:8080`, the beta app on this Mac); the SDK's web socket goes there directly.
+`http://localhost:8080`, the beta app on this Mac); the SDK's web socket goes there directly. To sign in to that server, set
+`EP_ACCESS_TOKEN` (`EP_ACCESS_TOKEN=… npm run dev`) or open the sheet with `#accessToken=…`; the
+build never includes the token.
 
 - `src/lib/` — the store (`character.ts`), labels, `Pips`, `FeatureCard`, and the rules the sheet applies (`rules.ts`: tiers, rolls,
   usage limits and resets, the downtime moves, equipping, the loadout, gold, leveling up).

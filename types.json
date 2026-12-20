@@ -15,6 +15,7 @@
     "action": "AdversaryFeatureType.Action",
     "reaction": "AdversaryFeatureType.Reaction",
     "passive": "AdversaryFeatureType.Passive",
+    "evolution": "AdversaryFeatureType.Evolution"
   },
   "SpellType": {
     "fire": "SpellType.Fire",
@@ -55,7 +56,7 @@
     "exploration": "EnvironmentType.Exploration",
     "social": "EnvironmentType.Social",
     "traversal": "EnvironmentType.Traversal",
-    "event": "EnvironmentType.Event",
+    "event": "EnvironmentType.Event"
   },
   "Trait": {
     "agility": "Trait.Agility",
@@ -63,7 +64,7 @@
     "finesse": "Trait.Finesse",
     "instinct": "Trait.Instinct",
     "presence": "Trait.Presence",
-    "knowledge": "Trait.Knowledge",
+    "knowledge": "Trait.Knowledge"
   },
   "BeastformAdvantage": {
     "attack": "BeastformAdvantage.Attack",

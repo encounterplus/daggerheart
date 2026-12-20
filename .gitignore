@@ -30,3 +30,6 @@ cache/
 
 # Sheet build tooling: each sheet with a package.json installs its own; its dist/ is committed
 sheets/*/node_modules/
+
+# Claude Code project notes, kept local
+CLAUDE.md

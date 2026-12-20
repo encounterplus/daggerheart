@@ -7,6 +7,11 @@ import path from 'node:path'
 // itself and forwards everything else there: the SDK, the system's files, content and the API.
 const server = process.env.EP_SERVER ?? 'http://localhost:8080'
 
+// What the sheet signs in to that server with (`EP_ACCESS_TOKEN=… npm run dev`), else the SDK's own
+// fallbacks: `#accessToken=…` in the address, then the token stored in the page's localStorage.
+// Only `npm run dev` reads it, so a token in the shell never reaches the committed build.
+const accessToken = process.env.EP_ACCESS_TOKEN || null
+
 // The system's shared styles are linked from index.html and served by the app through the proxy,
 // so Vite never sees them. Watch them and hot-swap the matching <link> when one changes.
 function systemStyles(): Plugin {
@@ -28,7 +33,7 @@ function systemStyles(): Plugin {
   }
 }
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [svelte(), systemStyles()],
   // the sheet is served at /sheets/default/ in the app and in a browser: relative addresses only
   base: './',
@@ -37,9 +42,10 @@ export default defineConfig({
     emptyOutDir: true
   },
   define: {
-    __EP_SERVER__: JSON.stringify(server)
+    __EP_SERVER__: JSON.stringify(server),
+    __EP_ACCESS_TOKEN__: JSON.stringify(command === 'serve' ? accessToken : null)
   },
   server: {
     proxy: Object.fromEntries(['/systems', '/modules', '/campaigns', '/api', '/_app'].map((path) => [path, server]))
   }
-})
+}))
