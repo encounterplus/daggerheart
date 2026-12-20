@@ -67,6 +67,15 @@
       ]
     },
     {
+      "title": "Common.CharacterSheet",
+      "type": "group",
+      "fields": [
+        { "title": "Feature.Limit", "type": "picker", "attribute": "limit", "attributeType": "UsageLimit" },
+        { "title": "Feature.UsesTokens", "type": "toggle", "attribute": "usesTokens" },
+        { "title": "Feature.Downtime", "type": "toggle", "attribute": "downtime" }
+      ]
+    },
+    {
       "type": "group",
       "fields": [
         {

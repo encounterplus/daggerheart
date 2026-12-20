@@ -1,9 +1,16 @@
 // Definitions shared by every Daggerheart schema.
 {
-  // A named feature, as forms/partials/generic-feature.json writes it.
+  // A named feature, as forms/partials/generic-feature.json writes it. The rest tells the
+  // character sheet what the text says, so it works in any language: the uses a rest or scene
+  // brings back, whether it places tokens, whether it matters during downtime, and the rules
+  // the sheet applies for it (Effect).
   "Feature": {
     "name": "string",
-    "text": "text"
+    "text": "text",
+    "limit": "UsageLimit",
+    "usesTokens": "boolean",
+    "downtime": "boolean",
+    "effects": ["Effect"]
   },
 
   // An adversary or environment feature, as forms/partials/adversary-feature.json writes it.

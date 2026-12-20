@@ -16,18 +16,25 @@
   const data = $derived(snapshot.model.data)
   const view = $derived(snapshot.view.data)
 
-  /** Whether the character's class (or multiclass) or subclass has a name, as the SRD's. */
-  function has(name: string) {
-    return [view.class?.name, view.multiclass?.class?.name, view.subclass?.name, view.multiclass?.subclass?.name]
-      .some((entry) => entry?.toLowerCase() === name.toLowerCase())
+  /**
+   * Whether the character's class (or multiclass) or subclass brings a module: one that lists
+   * it in its modules. DEPRECATED fallback, for content made before the modules field: when it
+   * lists none, the SRD's English name decides, which a translated name never matches. Remove
+   * it with the fallbacks at the end of lib/rules.ts.
+   */
+  function has(module: string, name: string) {
+    return [view.class, view.multiclass?.class, view.subclass, view.multiclass?.subclass]
+      .some((entry) => entry?.modules?.length
+        ? entry.modules.includes(module)
+        : entry?.name?.toLowerCase() === name.toLowerCase())
   }
 
   // each module shows for the classes that use it, or once it holds anything
-  const beastform = $derived(has('Druid') || Boolean(data.beastform?.name))
-  const companion = $derived(has('Beastbound') || Boolean(data.companion))
-  const stances = $derived(has('Martial Artist') || Boolean(data.stances?.known?.length))
-  const patron = $derived(has('Warlock') || Boolean(data.patron))
-  const strangePatterns = $derived(has('Wizard') || data.strangePattern !== undefined)
+  const beastform = $derived(has('beastform', 'Druid') || Boolean(data.beastform?.name))
+  const companion = $derived(has('companion', 'Beastbound') || Boolean(data.companion))
+  const stances = $derived(has('stances', 'Martial Artist') || Boolean(data.stances?.known?.length))
+  const patron = $derived(has('patron', 'Warlock') || Boolean(data.patron))
+  const strangePatterns = $derived(has('strangePatterns', 'Wizard') || data.strangePattern !== undefined)
 
   function upgradeLabel(key: string) {
     return t(`CompanionUpgrade.${key[0].toUpperCase()}${key.slice(1)}`)

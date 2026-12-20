@@ -1,5 +1,8 @@
 {
   "data": {
-    "rarity": "Rarity"
+    "rarity": "Rarity",
+    // for the character sheet, as on features (schemas/partials/common.json)
+    "downtime": "boolean",
+    "effects": ["Effect"]
   }
 }

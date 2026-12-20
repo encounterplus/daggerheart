@@ -23,6 +23,12 @@
           "attributeType": "Domain"
         },
         {
+          "title": "Common.SheetPanels",
+          "type": "multiPicker",
+          "attribute": "data.modules",
+          "attributeType": "ClassModule"
+        },
+        {
           "title": "Class.StartingEvasion",
           "type": "number",
           "attribute": "data.evasion"

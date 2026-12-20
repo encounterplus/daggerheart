@@ -45,12 +45,16 @@
       "text": "text"
     },
 
-    // A feature as the character carries it: the library's name and text, plus the tokens placed
-    // on it and whether its usage limit (once per rest, scene…) is spent. The sheet reads the limit
-    // from the text; a rest clears used, tokens are cleared by hand.
+    // A feature as the character carries it: the library's copy (Feature, schemas/partials/
+    // common.json), plus the tokens placed on it and whether its usage limit is spent. A rest
+    // clears used, tokens are cleared by hand.
     "TrackedFeature": {
       "name": "string",
       "text": "text",
+      "limit": "UsageLimit",
+      "usesTokens": "boolean",
+      "downtime": "boolean",
+      "effects": ["Effect"],
       "tokens": { "type": "integer", "min": 0 },
       "used": "boolean"
     }
@@ -78,6 +82,7 @@
       "ref": "Class",
       "properties": {
         "domains": ["Domain"],
+        "modules": ["ClassModule"],
         "evasion": "integer",
         "hp": "integer",
         "hopeFeature": "TrackedFeature",
@@ -89,6 +94,7 @@
       "ref": "Subclass",
       "properties": {
         "rank": "SubclassRank",
+        "modules": ["ClassModule"],
         "spellcastTrait": "Trait",
         "foundations": ["TrackedFeature"],
         "specializations": ["TrackedFeature"],
@@ -101,13 +107,14 @@
       "properties": {
         "class": {
           "ref": "Class",
-          "properties": { "features": ["TrackedFeature"] }
+          "properties": { "modules": ["ClassModule"], "features": ["TrackedFeature"] }
         },
         "domain": "Domain",
         "subclass": {
           "ref": "Subclass",
           "properties": {
             "rank": "SubclassRank",
+            "modules": ["ClassModule"],
             "spellcastTrait": "Trait",
             "foundations": ["TrackedFeature"],
             "specializations": ["TrackedFeature"],
@@ -209,7 +216,9 @@
       "properties": {
         "quantity": { "type": "integer", "min": 0, "default": 1 },
         "rarity": "Rarity",
-        "descr": "text"
+        "descr": "text",
+        "downtime": "boolean",
+        "effects": ["Effect"]
       }
     }],
 
@@ -223,6 +232,9 @@
           "level": "integer",
           "recall": "integer",
           "descr": "text",
+          "limit": "UsageLimit",
+          "usesTokens": "boolean",
+          "downtime": "boolean",
           "vault": "boolean",
           "tokens": { "type": "integer", "min": 0 },
           "used": "boolean"

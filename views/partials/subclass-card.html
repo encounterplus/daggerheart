@@ -5,16 +5,18 @@
       src="{% if image %}{{image|resolvePath}}{% else %}{{env.systemURL|default: '/'}}images/empty.png{% endif %}"
       alt="" />
 
-    <!-- class banner painted over the image; image files are named by the class slug ("Blood Hunter" -> blood-hunter) -->
+    <!-- class banner painted over the image; image files are named by a class art key ("blood-hunter"): data.art.
+         DEPRECATED fallback when it's empty: the slug of the class name, which only matches English names; remove it
+         with the fallbacks at the end of sheets/default/src/lib/rules.ts -->
     <div class="card-header">
-      <img class="card-banner" src="{{env.systemURL|default: '/'}}images/banners/subclass/{{data.class|lowercase|split: ' '|join: '-'}}-banner.webp" alt="" />
+      <img class="card-banner" src="{{env.systemURL|default: '/'}}images/banners/subclass/{% if data.art %}{{data.art}}{% else %}{{data.class|lowercase|split: ' '|join: '-'}}{% endif %}-banner.webp" alt="" />
     </div>
 
     <div class="card-spacer"></div>
 
     <div class="card-content">
       <div class="card-divider">
-        <img src="{{env.systemURL|default: '/'}}images/dividers/subclass/{{data.class|lowercase|split: ' '|join: '-'}}-divider.webp" alt="" />
+        <img src="{{env.systemURL|default: '/'}}images/dividers/subclass/{% if data.art %}{{data.art}}{% else %}{{data.class|lowercase|split: ' '|join: '-'}}{% endif %}-divider.webp" alt="" />
         <span class="card-type">{{data.class}}</span>
       </div>
 
@@ -22,7 +24,7 @@
         <h2 class="card-title">{{name}}</h2>
 
         <div class="card-tier" data-tier="foundation">
-          <p class="card-subtitle">Foundation</p>
+          <p class="card-subtitle">{{'SubclassRank.Foundation'|l}}</p>
 
           {% if data.spellcastTrait %}
           <p class="card-spellcast-trait"><strong>{{'Subclass.SpellcastTrait'|l}}:</strong> {{data.spellcastTrait|map: 'Trait'}}</p>
@@ -38,7 +40,7 @@
         </div>
 
         <div class="card-tier" data-tier="specialization">
-          <p class="card-subtitle">Specialization</p>
+          <p class="card-subtitle">{{'SubclassRank.Specialization'|l}}</p>
 
           <div class="card-body">
             {% for feature in data.specializations %}
@@ -50,7 +52,7 @@
         </div>
 
         <div class="card-tier" data-tier="mastery">
-          <p class="card-subtitle">Mastery</p>
+          <p class="card-subtitle">{{'SubclassRank.Mastery'|l}}</p>
 
           <div class="card-body">
             {% for feature in data.masteries %}
@@ -67,9 +69,9 @@
   <!-- tier picker, button with a pull-down list; the checked radio shows its .card-tier and its name on the button -->
   <details class="card-tier-picker">
     <summary>
-      <span data-tier="foundation">Foundation</span>
-      <span data-tier="specialization">Specialization</span>
-      <span data-tier="mastery">Mastery</span>
+      <span data-tier="foundation">{{'SubclassRank.Foundation'|l}}</span>
+      <span data-tier="specialization">{{'SubclassRank.Specialization'|l}}</span>
+      <span data-tier="mastery">{{'SubclassRank.Mastery'|l}}</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M7 10l5 5 5-5" />
       </svg>
@@ -77,9 +79,9 @@
 
     <!-- inline handlers, scripts in the partial don't run when reloadMainSection() replaces <main> -->
     <fieldset>
-      <label><input type="radio" name="subclass-tier" value="foundation" checked onchange="this.closest('details').open = false" /> Foundation</label>
-      <label><input type="radio" name="subclass-tier" value="specialization" onchange="this.closest('details').open = false" /> Specialization</label>
-      <label><input type="radio" name="subclass-tier" value="mastery" onchange="this.closest('details').open = false" /> Mastery</label>
+      <label><input type="radio" name="subclass-tier" value="foundation" checked onchange="this.closest('details').open = false" /> {{'SubclassRank.Foundation'|l}}</label>
+      <label><input type="radio" name="subclass-tier" value="specialization" onchange="this.closest('details').open = false" /> {{'SubclassRank.Specialization'|l}}</label>
+      <label><input type="radio" name="subclass-tier" value="mastery" onchange="this.closest('details').open = false" /> {{'SubclassRank.Mastery'|l}}</label>
     </fieldset>
   </details>
 </div>

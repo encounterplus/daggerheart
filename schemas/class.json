@@ -2,6 +2,9 @@
   "data": {
     "descr": "text",
     "domains": ["Domain"],
+    // the character sheet panels the class brings (Beastform for the Druid…), so a translated
+    // or homebrew class gets them too; empty means the SRD class names decide
+    "modules": ["ClassModule"],
     "evasion": { "type": "integer", "min": 0 },
     "hp": { "type": "integer", "min": 0 },
     "items": "string",

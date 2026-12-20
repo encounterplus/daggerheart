@@ -20,6 +20,18 @@
           "attributeType": "Class"
         },
         {
+          "title": "Subclass.Art",
+          "type": "picker",
+          "attribute": "data.art",
+          "attributeType": "ClassArt"
+        },
+        {
+          "title": "Common.SheetPanels",
+          "type": "multiPicker",
+          "attribute": "data.modules",
+          "attributeType": "ClassModule"
+        },
+        {
           "title": "Subclass.SpellcastTrait",
           "type": "picker",
           "attribute": "data.spellcastTrait",

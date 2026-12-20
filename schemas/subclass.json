@@ -2,6 +2,12 @@
   "data": {
     // the name of the class it belongs to, as the class picker stores it
     "class": "string",
+    // which class banner and divider the card shows ("blood-hunter"), so a translated or
+    // homebrew class name still finds its art; empty means the class name decides
+    "art": "ClassArt",
+    // the character sheet panels the subclass brings (Companion for the Beastbound…); empty
+    // means the SRD subclass names decide
+    "modules": ["ClassModule"],
     "spellcastTrait": "Trait",
     "foundations": ["Feature"],
     "specializations": ["Feature"],

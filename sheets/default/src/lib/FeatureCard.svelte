@@ -6,7 +6,7 @@
   import { t } from './labels'
 
   // A feature or domain card as the character carries it: its text, and the tokens on it and
-  // its spent use when its text places tokens or names a usage limit (or some are already set).
+  // its spent use when it places tokens or has a usage limit (or some are already set).
   interface Props {
     character: Character
     /** The view's copy: `textHTML` (or `descrHTML`) from the transforms. */
@@ -23,8 +23,8 @@
   let { character, feature, path, source, textKey = 'text', children }: Props = $props()
 
   const text = $derived<string | undefined>(feature[textKey])
-  const limit = $derived(usageLimit(text))
-  const tokens = $derived(placesTokens(text) || (feature.tokens ?? 0) > 0)
+  const limit = $derived(usageLimit(feature, text))
+  const tokens = $derived(placesTokens(feature, text) || (feature.tokens ?? 0) > 0)
 
   const limits = { scene: 'UsageLimit.Scene', rest: 'UsageLimit.Rest', shortRest: 'UsageLimit.ShortRest', longRest: 'UsageLimit.LongRest', session: 'UsageLimit.Session' }
 </script>

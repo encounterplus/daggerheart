@@ -26,6 +26,15 @@
           "attribute": "data.recall"
         },
       ]
+    },
+    {
+      "title": "Common.CharacterSheet",
+      "type": "group",
+      "fields": [
+        { "title": "Feature.Limit", "type": "picker", "attribute": "data.limit", "attributeType": "UsageLimit" },
+        { "title": "Feature.UsesTokens", "type": "toggle", "attribute": "data.usesTokens" },
+        { "title": "Feature.Downtime", "type": "toggle", "attribute": "data.downtime" }
+      ]
     }
   ]
 }

@@ -106,6 +106,41 @@
     "source": "Common.Source",
     "other": "RuleType.Other"
   },
+  "UsageLimit": {
+    "scene": "UsageLimit.Scene",
+    "rest": "UsageLimit.Rest",
+    "shortRest": "UsageLimit.ShortRest",
+    "longRest": "UsageLimit.LongRest",
+    "session": "UsageLimit.Session"
+  },
+  "Effect": {
+    "ignoreBurden": "Effect.IgnoreBurden",
+    "downtimeClearStress": "Effect.DowntimeClearStress"
+  },
+  "ClassModule": {
+    "beastform": "ClassModule.Beastform",
+    "companion": "ClassModule.Companion",
+    "stances": "ClassModule.Stances",
+    "patron": "ClassModule.Patron",
+    "strangePatterns": "ClassModule.StrangePatterns"
+  },
+  "ClassArt": {
+    "assassin": "ClassArt.Assassin",
+    "bard": "ClassArt.Bard",
+    "blood-hunter": "ClassArt.BloodHunter",
+    "brawler": "ClassArt.Brawler",
+    "druid": "ClassArt.Druid",
+    "guardian": "ClassArt.Guardian",
+    "ranger": "ClassArt.Ranger",
+    "rogue": "ClassArt.Rogue",
+    "seraph": "ClassArt.Seraph",
+    "sorcerer": "ClassArt.Sorcerer",
+    "summoner": "ClassArt.Summoner",
+    "warlock": "ClassArt.Warlock",
+    "warrior": "ClassArt.Warrior",
+    "witch": "ClassArt.Witch",
+    "wizard": "ClassArt.Wizard"
+  },
   "Domain": {
     "arcana": "Domain.Arcana",
     "blade": "Domain.Blade",

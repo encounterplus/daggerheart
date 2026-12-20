@@ -3,11 +3,11 @@
 <main id="ancestry" class="container-fluid">
 
   {% if image %}
-  <button type="button" class="card-button" data-modal="ancestry-card" aria-label="Show card">
+  <button type="button" class="card-button" data-modal="ancestry-card" aria-label="{{'Common.ShowCard'|l}}">
     <img src="{{image|resolvePath}}" alt="{{name}}" />
   </button>
   {% else %}
-  <button type="button" class="card-button card-button-icon" data-modal="ancestry-card" aria-label="Show card">
+  <button type="button" class="card-button card-button-icon" data-modal="ancestry-card" aria-label="{{'Common.ShowCard'|l}}">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 6h16M4 12h16M4 18h16" />
     </svg>
@@ -48,7 +48,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <form method="dialog">
-          <button class="modal-close" aria-label="Close">
+          <button class="modal-close" aria-label="{{'Common.Close'|l}}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>

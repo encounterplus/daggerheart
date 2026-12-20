@@ -36,6 +36,14 @@
       ]
     },
     {
+      "title": "Common.CharacterSheet",
+      "type": "group",
+      "fields": [
+        { "title": "Feature.Downtime", "type": "toggle", "attribute": "downtime" },
+        { "title": "Feature.Effects", "type": "multiPicker", "attribute": "effects", "attributeType": "Effect" }
+      ]
+    },
+    {
       "type": "group",
       "fields": [
         {

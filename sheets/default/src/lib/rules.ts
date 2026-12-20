@@ -61,26 +61,47 @@ export function damageRoll(damage: string | undefined, proficiency = 1) {
 
 // USAGE LIMITS AND TOKENS
 
-/** When a feature's or card's uses come back, as its text words it ("once per long rest"). */
+/** When a feature's or card's uses come back (UsageLimit in types.json). */
 export type Limit = 'scene' | 'rest' | 'shortRest' | 'longRest' | 'session'
 
-/** The usage limit a text names, if any. */
-export function usageLimit(text: string | undefined): Limit | undefined {
-  const match = /once per (long rest|short rest|rest|session|scene|day)/i.exec(text ?? '')
-  switch (match?.[1].toLowerCase()) {
-    case 'scene': return 'scene'
-    case 'rest': return 'rest'
-    case 'short rest': return 'shortRest'
-    case 'long rest':
-    case 'day': return 'longRest'
-    case 'session': return 'session'
-    default: return undefined
-  }
+/** A rule the sheet applies for a feature or item (Effect in types.json). */
+export type Effect = 'ignoreBurden' | 'downtimeClearStress'
+
+/**
+ * What a feature, domain card or item tells the sheet about its text, so the sheet works in any
+ * language: Feature in schemas/partials/common.json, and the same keys on domain cards and items.
+ */
+interface Keyed {
+  name?: string
+  limit?: string
+  usesTokens?: boolean
+  downtime?: boolean
+  effects?: string[]
 }
 
-/** Whether a text places tokens, so the sheet offers a counter. */
-export function placesTokens(text: string | undefined) {
-  return /\btokens?\b/i.test(text ?? '')
+const limits: string[] = ['scene', 'rest', 'shortRest', 'longRest', 'session'] satisfies Limit[]
+
+/** The usage limit of a feature or domain card: its `limit`, else what its text says. */
+export function usageLimit(entry: Keyed | undefined, text: string | undefined): Limit | undefined {
+  if (entry?.limit) {
+    return limits.includes(entry.limit) ? entry.limit as Limit : undefined
+  }
+  return deprecatedLimitFromText(text)
+}
+
+/** Whether a feature or domain card places tokens, so the sheet offers a counter. */
+export function placesTokens(entry: Keyed | undefined, text: string | undefined) {
+  return entry?.usesTokens ?? deprecatedTokensFromText(text)
+}
+
+/** Whether a feature, domain card or item matters during downtime, for the rest's reference list. */
+function usedInDowntime(entry: Keyed | undefined, text: string | undefined) {
+  return entry?.downtime ?? deprecatedDowntimeFromText(text)
+}
+
+/** Whether a feature or item brings a rule; `srdName` is the deprecated fallback for content without effects. */
+function hasEffect(entry: Keyed | undefined, effect: Effect, srdName: string) {
+  return entry?.effects?.length ? entry.effects.includes(effect) : deprecatedHasSrdName(entry, srdName)
 }
 
 /** What each reset brings back: a short rest the "per rest" uses too, a long rest both. */
@@ -118,13 +139,13 @@ function trackedFeatures(data: CharacterData): TrackedFeature[] {
 export function reset(data: CharacterData, event: keyof typeof resets) {
   const limits = resets[event]
   for (const feature of trackedFeatures(data)) {
-    const limit = usageLimit(feature.text)
+    const limit = usageLimit(feature, feature.text)
     if (feature.used && limit && limits.includes(limit)) {
       feature.used = false
     }
   }
   for (const card of data.domainCards ?? []) {
-    const limit = usageLimit(card.descr)
+    const limit = usageLimit(card, card.descr)
     if (card.used && limit && limits.includes(limit)) {
       card.used = false
     }
@@ -182,9 +203,9 @@ function clear(current = 0, rest: Rest, amount = 0) {
   return { left, cleared: current - left }
 }
 
-/** Whether the character carries a Premium Bedroll: during downtime, it clears a Stress. */
+/** Whether the character carries an item that clears a Stress during downtime, as the Premium Bedroll. */
 export function hasBedroll(data: CharacterData) {
-  return (data.inventory ?? []).some((item) => item.name?.trim().toLowerCase() === 'premium bedroll')
+  return (data.inventory ?? []).some((item) => hasEffect(item, 'downtimeClearStress', 'Premium Bedroll'))
 }
 
 /**
@@ -239,15 +260,14 @@ export function finishRest(data: CharacterData, rest: Rest, moves: DowntimeMove[
 }
 
 /**
- * The features, loadout cards and items whose text names downtime or a rest, for reference: read
- * from the view, which carries their Markdown (views/transforms/character.json).
+ * The features, loadout cards and items that matter during downtime, for reference: read from the
+ * view, which carries their Markdown (views/transforms/character.json).
  */
 export function downtimeFeatures(view: any): { name?: string, html?: string }[] {
-  const mentions = (text?: string) => /downtime|during a (short |long )?rest|at the start of a rest/i.test(text ?? '')
   return [
-    ...trackedFeatures(view).filter((feature) => mentions(feature.text)).map((feature: any) => ({ name: feature.name, html: feature.textHTML ?? feature.text })),
-    ...((view.domainCards ?? []) as any[]).filter((card) => !card.vault && mentions(card.descr)).map((card) => ({ name: card.name, html: card.descrHTML })),
-    ...((view.inventory ?? []) as any[]).filter((item) => mentions(item.descr)).map((item) => ({ name: item.name, html: item.descrHTML }))
+    ...trackedFeatures(view).filter((feature) => usedInDowntime(feature, feature.text)).map((feature: any) => ({ name: feature.name, html: feature.textHTML ?? feature.text })),
+    ...((view.domainCards ?? []) as any[]).filter((card) => !card.vault && usedInDowntime(card, card.descr)).map((card) => ({ name: card.name, html: card.descrHTML })),
+    ...((view.inventory ?? []) as any[]).filter((item) => usedInDowntime(item, item.descr)).map((item) => ({ name: item.name, html: item.descrHTML }))
   ]
 }
 
@@ -268,9 +288,9 @@ export function burden(data: CharacterData) {
     .reduce((hands, weapon) => hands + (weapon.burden === 'twoHanded' ? 2 : 1), 0)
 }
 
-/** Whether the character ignores burden: the Warrior's Combat Training, a multiclass's too. */
+/** Whether the character ignores burden: a feature with that effect, as the Warrior's Combat Training (a multiclass's too). */
 export function ignoresBurden(data: CharacterData) {
-  return trackedFeatures(data).some((feature) => feature.name?.trim().toLowerCase() === 'combat training')
+  return trackedFeatures(data).some((feature) => hasEffect(feature, 'ignoreBurden', 'Combat Training'))
 }
 
 /**
@@ -396,4 +416,42 @@ export function levelUp(data: CharacterData) {
       data.markedTraits = []
     }
   }
+}
+
+// DEPRECATED: ENGLISH TEXT AND NAME FALLBACKS
+//
+// Content made for 0.9.1 and earlier has no limit, usesTokens, downtime or effects keys, and a
+// character keeps the copy it took from the library then. For those, the sheet still reads the
+// English text or the SRD's English names, which never match another language or other wording.
+// Remove this section, and the name fallbacks in components/ClassModules.svelte and
+// views/partials/subclass-card.html, once the modules and characters in use carry the keys: the
+// callers above then read the keys alone.
+
+/** @deprecated Reads `limit` from English text ("once per long rest"); set `limit` instead. */
+function deprecatedLimitFromText(text: string | undefined): Limit | undefined {
+  const match = /once per (long rest|short rest|rest|session|scene|day)/i.exec(text ?? '')
+  switch (match?.[1].toLowerCase()) {
+    case 'scene': return 'scene'
+    case 'rest': return 'rest'
+    case 'short rest': return 'shortRest'
+    case 'long rest':
+    case 'day': return 'longRest'
+    case 'session': return 'session'
+    default: return undefined
+  }
+}
+
+/** @deprecated Reads `usesTokens` from English text ("token"); set `usesTokens` instead. */
+function deprecatedTokensFromText(text: string | undefined) {
+  return /\btokens?\b/i.test(text ?? '')
+}
+
+/** @deprecated Reads `downtime` from English text ("during a rest"); set `downtime` instead. */
+function deprecatedDowntimeFromText(text: string | undefined) {
+  return /downtime|during a (short |long )?rest|at the start of a rest/i.test(text ?? '')
+}
+
+/** @deprecated Matches an SRD English name ("Combat Training"); set `effects` instead. */
+function deprecatedHasSrdName(entry: Keyed | undefined, name: string) {
+  return entry?.name?.trim().toLowerCase() === name.toLowerCase()
 }

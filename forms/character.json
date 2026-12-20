@@ -74,6 +74,7 @@
               "custom": {
                 "map": {
                   "domains": "data.domains",
+                  "modules": "data.modules",
                   "evasion": "data.evasion",
                   "hp": "data.hp",
                   "hopeFeature": "data.hopeFeature",
@@ -92,6 +93,7 @@
               "attributeType": "Subclass",
               "custom": {
                 "map": {
+                  "modules": "data.modules",
                   "spellcastTrait": "data.spellcastTrait",
                   "foundations": "data.foundations",
                   "specializations": "data.specializations",
@@ -290,7 +292,9 @@
           "custom": {
             "map": {
               "rarity": "data.rarity",
-              "descr": "descr"
+              "descr": "descr",
+              "downtime": "data.downtime",
+              "effects": "data.effects"
             },
             "itemValue": "{{ quantity|default: 1 }}×"
           },
@@ -319,7 +323,10 @@
               "type": "data.type",
               "level": "data.level",
               "recall": "data.recall",
-              "descr": "descr"
+              "descr": "descr",
+              "limit": "data.limit",
+              "usesTokens": "data.usesTokens",
+              "downtime": "data.downtime"
             },
             "itemDetail": "{{ domain|map: 'Domain' }} {{ level }}{% if vault %} · {{ 'Character.Vault'|l }}{% endif %}"
           },

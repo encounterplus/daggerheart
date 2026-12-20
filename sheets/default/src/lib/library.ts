@@ -25,12 +25,12 @@ export const copyKeys = {
   Ancestry: ['features'],
   Community: ['features'],
   Transformation: ['features'],
-  Class: ['domains', 'evasion', 'hp', 'hopeFeature', 'features'],
-  Subclass: ['spellcastTrait', 'foundations', 'specializations', 'masteries'],
+  Class: ['domains', 'modules', 'evasion', 'hp', 'hopeFeature', 'features'],
+  Subclass: ['modules', 'spellcastTrait', 'foundations', 'specializations', 'masteries'],
   Armor: ['tier', 'score', 'thresholds', 'feature'],
   Weapon: ['category', 'tier', 'type', 'trait', 'range', 'damage', 'damageType', 'burden', 'feature'],
   // consumables too: Consumable extends Item
-  Item: ['rarity', 'descr'],
-  DomainCard: ['domain', 'type', 'level', 'recall', 'descr'],
+  Item: ['rarity', 'descr', 'downtime', 'effects'],
+  DomainCard: ['domain', 'type', 'level', 'recall', 'descr', 'limit', 'usesTokens', 'downtime'],
   Beastform: ['tier', 'trait', 'traitModifier', 'evasionModifier', 'attack', 'advantages', 'features']
 }

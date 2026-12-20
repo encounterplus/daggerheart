@@ -10,6 +10,14 @@
           "attributeType": "Rarity"
         },
       ]
+    },
+    {
+      "title": "Common.CharacterSheet",
+      "type": "group",
+      "fields": [
+        { "title": "Feature.Downtime", "type": "toggle", "attribute": "data.downtime" },
+        { "title": "Feature.Effects", "type": "multiPicker", "attribute": "data.effects", "attributeType": "Effect" }
+      ]
     }
   ]
 }

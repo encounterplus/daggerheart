@@ -20,6 +20,16 @@
       "fields": [
         { "type": "textArea", "attribute": "text", "custom": { "lines": 10 } }
       ]
+    },
+    {
+      "title": "Common.CharacterSheet",
+      "type": "group",
+      "fields": [
+        { "title": "Feature.Limit", "type": "picker", "attribute": "limit", "attributeType": "UsageLimit" },
+        { "title": "Feature.UsesTokens", "type": "toggle", "attribute": "usesTokens" },
+        { "title": "Feature.Downtime", "type": "toggle", "attribute": "downtime" },
+        { "title": "Feature.Effects", "type": "multiPicker", "attribute": "effects", "attributeType": "Effect" }
+      ]
     }
   ]
 }
